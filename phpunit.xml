@@ -1,25 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php"
-         colors="true"
-         executionOrder="default"
-         stopOnFailure="false">
-
-    <testsuites>
-        <testsuite name="DTO Packer Test Suite">
-            <directory>tests</directory>
-        </testsuite>
-    </testsuites>
-
-    <coverage processUncoveredFiles="true">
-        <include>
-            <directory suffix=".php">src</directory>
-        </include>
-        <exclude>
-            <file>src/Alias.php</file>
-            <file>src/Dimension.php</file>
-            <file>src/PreMutator.php</file>
-            <file>src/Validators/FieldValidators.php</file>
-        </exclude>
-    </coverage>
-
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="vendor/autoload.php" colors="true" executionOrder="default" stopOnFailure="false" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd" cacheDirectory=".phpunit.cache">
+  <testsuites>
+    <testsuite name="DTO Packer Test Suite">
+      <directory>tests</directory>
+    </testsuite>
+  </testsuites>
+  <source>
+    <include>
+      <directory suffix=".php">src</directory>
+    </include>
+    <exclude>
+      <file>src/Alias.php</file>
+      <file>src/Dimension.php</file>
+      <file>src/PreMutator.php</file>
+      <file>src/Validators/FieldValidators.php</file>
+    </exclude>
+  </source>
 </phpunit>

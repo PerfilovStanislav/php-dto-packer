@@ -11,10 +11,11 @@ return (new PhpCsFixer\Config())
         'ordered_imports' => true,
         'no_unused_imports' => true,
         'single_quote' => true,
-        'no_trailing_comma_in_singleline_array' => true,
+        'no_trailing_comma_in_singleline' => true,
         'no_whitespace_before_comma_in_array' => true,
         'concat_space' => ['spacing' => 'one'],
     ])
     ->setRiskyAllowed(true)
     ->setUsingCache(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setFinder($finder);
