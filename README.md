@@ -237,6 +237,7 @@ class ExampleDto extends AbstractDto
         new String\MacAddress(),
         new String\NanoId(),
         new String\Regex('/^\d$/'),
+        new String\Sha256(),
         new String\Ulid(),
         new String\Url(),
         new String\Uuid\Uuid(),

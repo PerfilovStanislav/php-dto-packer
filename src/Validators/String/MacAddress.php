@@ -16,7 +16,7 @@ class MacAddress extends AbstractValidator
     public function __invoke(mixed $value): \Generator
     {
         isset($value)
-            && (\preg_match('/^([0-9A-Fa-f]{2}([-:]))(?:[0-9A-Fa-f]{2}\2){4}[0-9A-Fa-f]{2}$/', "$value") !== 1)
+            && (\preg_match('/^([0-9A-Fa-f]{2}([-:]))(?:[0-9A-Fa-f]{2}\2){4}[0-9A-Fa-f]{2}$/D', "$value") !== 1)
             && yield $this->exception();
     }
 }

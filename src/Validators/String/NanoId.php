@@ -17,7 +17,7 @@ class NanoId extends AbstractValidator
     public function __invoke(mixed $value): \Generator
     {
         isset($value)
-            && (\preg_match("/^[A-Za-z0-9\-_]{{$this->length}}$/", "$value") !== 1)
+            && (\preg_match("/^[A-Za-z0-9\-_]{{$this->length}}$/D", "$value") !== 1)
             && yield $this->exception();
     }
 }

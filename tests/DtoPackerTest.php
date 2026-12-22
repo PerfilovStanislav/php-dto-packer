@@ -4,6 +4,8 @@ namespace Tests;
 
 use DtoPacker\AbstractDto;
 use DtoPacker\Validators\AbstractValidator;
+use DtoPacker\Validators\FieldValidators;
+use DtoPacker\Validators\String\Sha256;
 use DtoPacker\Validators\ValidationExceptions;
 use PHPUnit\Framework\TestCase;
 use Tests\Dto\BackedEnum;
@@ -141,6 +143,50 @@ class DtoPackerTest extends TestCase
             $this->assertStringEndsWith('RuntimeException', $e->getMessage());
         }
     }
+
+    public function testSha256Validator(): void
+    {
+        $validLower = \hash('sha256', 'dto-packer');
+        $validUpper = \strtoupper($validLower);
+        $validMixed = \substr($validLower, 0, 32) . \substr($validUpper, 32);
+
+        $dto = new Sha256Dto(['hash' => $validLower]);
+        $this->assertSame($validLower, $dto->hash);
+
+        $dto = new Sha256Dto(['hash' => null]);
+        $this->assertNull($dto->hash);
+
+        $invalidValues = [
+            '',
+            'invalid',
+            $validUpper,
+            $validMixed,
+            \substr($validLower, 0, 63),
+            $validLower . 'a',
+            \str_repeat('g', 64),
+            $validLower . "\n",
+        ];
+
+        foreach ($invalidValues as $invalid) {
+            try {
+                new Sha256Dto(['hash' => $invalid]);
+                $this->fail('Expected ValidationExceptions for invalid SHA-256 value');
+            } catch (ValidationExceptions $e) {
+                $errors = $e->toArray();
+                $this->assertCount(1, $errors);
+                $this->assertSame('hash', $errors[0]['field']);
+                $this->assertSame('Hash must be a valid SHA-256 hash', $errors[0]['error']);
+            }
+        }
+    }
+}
+
+class Sha256Dto extends AbstractDto
+{
+    #[FieldValidators(
+        new Sha256(),
+    )]
+    protected ?string $hash;
 }
 
 class Fail2Dto extends AbstractDto

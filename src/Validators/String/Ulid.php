@@ -16,7 +16,7 @@ class Ulid extends AbstractValidator
     public function __invoke(mixed $value): \Generator
     {
         isset($value)
-            && (\preg_match('/^[0-9A-HJ-NP-TV-Z]{26}$/', "$value") !== 1)
+            && (\preg_match('/^[0-9A-HJ-NP-TV-Z]{26}$/D', "$value") !== 1)
             && yield $this->exception();
     }
 }

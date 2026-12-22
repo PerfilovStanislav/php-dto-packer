@@ -17,7 +17,7 @@ abstract class AbstractUuid extends AbstractValidator
 
     public function __invoke(mixed $value): \Generator
     {
-        $regex = "/^[0-9a-f]{8}-[0-9a-f]{4}-$this->ver[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i";
+        $regex = "/^[0-9a-f]{8}-[0-9a-f]{4}-$this->ver[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iD";
 
         isset($value)
             && (\preg_match($regex, "$value") !== 1)

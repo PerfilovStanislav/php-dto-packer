@@ -16,7 +16,7 @@ class Cuid extends AbstractValidator
     public function __invoke(mixed $value): \Generator
     {
         isset($value)
-            && (\preg_match('/^c[0-9a-z]{24}$/', "$value") !== 1)
+            && (\preg_match('/^c[0-9a-z]{24}$/D', "$value") !== 1)
             && yield $this->exception();
     }
 }

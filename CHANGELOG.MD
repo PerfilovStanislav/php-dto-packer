@@ -1,5 +1,11 @@
 # Changelog
 
+## [7.1.0] - 2026-12-22
+
+### ✨ New Feature
+- Added `DtoPacker\Validators\String\Sha256` validator for SHA-256 hex strings
+- Added `D` (`PCRE_DOLLAR_ENDONLY`) modifier to string regex validators to reject trailing newlines
+
 ## [7.0.0] - 2026-08-09
 
 ### Set AbstractDto type for variables

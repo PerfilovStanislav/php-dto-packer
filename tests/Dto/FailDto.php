@@ -21,6 +21,7 @@ use DtoPacker\Validators\String\IpV6;
 use DtoPacker\Validators\String\Json;
 use DtoPacker\Validators\String\MacAddress;
 use DtoPacker\Validators\String\NanoId;
+use DtoPacker\Validators\String\Sha256;
 use DtoPacker\Validators\String\Ulid;
 use DtoPacker\Validators\String\Url;
 use DtoPacker\Validators\String\Uuid\Uuid;
@@ -37,6 +38,7 @@ class FailDto extends AbstractDto
         new Json(),
         new MacAddress(),
         new NanoId(),
+        new Sha256(),
         new Ulid(),
         new Url(),
         new Uuid(),

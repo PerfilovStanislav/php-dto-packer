@@ -19,7 +19,7 @@ class Card extends AbstractValidator
             return;
         }
 
-        if (\preg_match('/^(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?(\d{4})$/', "$value", $m) !== 1) {
+        if (\preg_match('/^(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?(\d{4})$/D', "$value", $m) !== 1) {
             return yield $this->exception();
         }
 
